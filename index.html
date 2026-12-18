@@ -299,7 +299,7 @@ function drawHen(c, h, t) {
   const sh = c.createLinearGradient(0, -20 * U, 0, 4 * U); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.25)'); c.fillStyle = sh; c.fillRect(-30 * U, -20 * U, 60 * U, 26 * U);
   c.restore();
   // cánh gập với lông cánh xếp lớp
-  c.save(); c.translate(-1 * U, -22 * U); c.rotate(lay * -0.45 - talk * 0.05);
+  c.save(); c.translate(-1 * U, -22 * U); c.rotate(lay * -0.45 * (1 + 0.7 * Math.sin(t * 34)) - talk * 0.05);
   const wg = c.createLinearGradient(0, -10 * U, 0, 12 * U); wg.addColorStop(0, shadeC(C.body, 12)); wg.addColorStop(1, C.dark); c.fillStyle = wg;
   c.beginPath(); c.moveTo(13 * U, -7 * U); c.bezierCurveTo(2 * U, -13 * U, -14 * U, -10 * U, -21 * U, 0); c.quadraticCurveTo(-8 * U, 11 * U, 11 * U, 6 * U); c.closePath(); c.fill();
   for (let k = 0; k < 6; k++) { const x0 = 8 * U - k * 5 * U, y0 = -2 * U + k * 0.4 * U; c.fillStyle = k % 2 ? shadeC(C.dark, 10) : shadeC(C.body, -8); featherPath(c, x0, y0, 2.75 - k * 0.04, (10 + k) * U, 2.4 * U); c.fill(); c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 0.5 * U; c.stroke(); }
