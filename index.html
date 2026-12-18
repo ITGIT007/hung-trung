@@ -45,6 +45,11 @@
   .stats { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:8px 0; } .stat { background:rgba(0,0,0,.22); border-radius:10px; padding:5px 9px; font-size:14px; }
   .err { color:#ffccbc; }
   @media (max-width:560px) { .pill { font-size:14px; padding:4px 8px; } #cam { width:116px; height:87px; } }
+/*TIDY-BEGIN*/
+@media (max-width:560px) { #card { padding:14px 12px; border-radius:16px; } #card h1 { font-size:clamp(24px, 7.4vw, 34px); line-height:1.1; } .btn { padding:11px 14px; font-size:15.5px; margin:4px 3px; } }
+details.howd { margin-top:10px; text-align:center; } details.howd .how { text-align:left; } details.howd > summary { cursor:pointer; list-style:none; display:inline-flex; gap:6px; align-items:center; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); color:#fff; } details.howd > summary::-webkit-details-marker { display:none; }
+@media (max-width:560px) { .modes .mode span { font-size:11px; line-height:1.25; } }
+/*TIDY-END*/
 </style>
 </head>
 <body>
@@ -890,5 +895,6 @@ window.__ht = { get s() { return { app, score, lives, level, caught, items: item
  wrap('gameOver', () => FX.celebrate('stars', 4)); wrap('startGame', () => FX.handOnce('ht', [{ from: () => [innerWidth * 0.3, innerHeight * 0.85], to: () => [innerWidth * 0.7, innerHeight * 0.85], kind: 'drag', text: '🧺 Di chuyển giỏ sang trái, phải để hứng trứng rơi' }]));
 })();
 /*FX-END*/</script>
+<script>/*TIDYJS*/(function () { const card = document.getElementById('card'); if (!card) return; const tidy = () => { card.querySelectorAll('.how').forEach(u => { if (u.closest('details')) return; const d = document.createElement('details'); d.className = 'howd'; d.open = innerWidth >= 720 && innerHeight >= 820; d.innerHTML = '<summary>❓ Cách chơi</summary>'; u.replaceWith(d); d.appendChild(u); }); }; new MutationObserver(tidy).observe(card, { childList: true }); tidy(); })();</script>
 </body>
 </html>
