@@ -461,7 +461,7 @@ const EGG = {
   quail: { name: 'Trứng cút', pts: 20, r: 9, c1: '#f1e6cc', c2: '#c9b48a', spots: 1, speed: 1.25, w: 10 },
   goose: { name: 'Trứng ngỗng', pts: 25, r: 17.5, c1: '#fdfaf2', c2: '#d9cfbb', w: 6, speed: 0.9 },
   gold:  { name: 'Trứng vàng', pts: 100, r: 14, c1: '#fff7b8', c2: '#c9930f', gold: 1, w: 2.5 },
-  rotten:{ name: 'Trứng thối', bad: 1, r: 13, c1: '#d3d6a0', c2: '#76843f', w: 0 },
+  rotten:{ name: 'Trứng hỏng', bad: 1, r: 13, c1: '#d3d6a0', c2: '#76843f', w: 0 },
   poop:  { name: 'Phân gà', bad: 1, r: 10, w: 0 }
 };
 const POW = {
@@ -708,7 +708,7 @@ function updateItems(dt, t) {
 function catchItem(it) {
   basket.squash = 1; const x = basket.x, y = basketY;
   if (it.type === 'pow') { const P = POW[it.pow]; sfx.power(); if (it.pow === 'heart') lives = Math.min(7, lives + 1); else fx[it.pow] = P.dur; floatText(x, y - 40 * U, P.icon + ' ' + P.name, '#b9f6ca', 15); for (let i = 0; i < 12; i++) parts.push({ k: 'spark', x: x + rand(-40, 40) * U, y: y + rand(-20, 10) * U, vx: 0, vy: -40 * U, life: 0, max: 0.6 }); if (it.pow === 'rain') { sfx.crow(); toast('🐓 <b>Mưa trứng!</b> Cả đàn gà đẻ liên tục, hứng thật nhanh!', 2500); } updHud(); return; }
-  if (it.type === 'rotten') { combo = 0; score = Math.max(0, score - 30); if (mode === 'classic') loseLife(); else timeLeft = Math.max(0, timeLeft - 5); sfx.rotten(); floatText(x, y - 40 * U, '🤢 Trứng thối! -30', '#dce775', 15); for (let i = 0; i < 14; i++) parts.push({ k: 'stink', x: x + rand(-40, 40) * U, y: y - 10 * U, vx: rand(-30, 30) * U, vy: rand(-60, -20) * U, life: 0, max: 1.4, r: rand(6, 12) * U }); updHud(); return; }
+  if (it.type === 'rotten') { combo = 0; score = Math.max(0, score - 30); if (mode === 'classic') loseLife(); else timeLeft = Math.max(0, timeLeft - 5); sfx.rotten(); floatText(x, y - 40 * U, '🤢 Trứng hỏng! -30', '#dce775', 15); for (let i = 0; i < 14; i++) parts.push({ k: 'stink', x: x + rand(-40, 40) * U, y: y - 10 * U, vx: rand(-30, 30) * U, vy: rand(-60, -20) * U, life: 0, max: 1.4, r: rand(6, 12) * U }); updHud(); return; }
   if (it.type === 'poop') { combo = 0; score = Math.max(0, score - 15); dirtyT = 3; sfx.poop(); floatText(x, y - 40 * U, '💩 Bẩn giỏ! -15', '#bcaaa4', 15); updHud(); return; }
   combo++; bestCombo = Math.max(bestCombo, combo); caught++; counts[it.type] = (counts[it.type] || 0) + 1;
   const mult = (1 + Math.min(combo, 20) * 0.05) * (fx.x2 > 0 ? 2 : 1), pts = Math.round(EGG[it.type].pts * mult); score += pts;
@@ -974,7 +974,7 @@ function showMenu() {
     ${apfRow(HOME)}
     <ul class="how"><li><b>Camera:</b> giơ bàn tay trước camera và di sang trái/phải – chiếc giỏ đi theo tay. <b>Chuột/chạm:</b> di chuột hoặc kéo ngón tay; bàn phím dùng ← →.</li>
     <li>Trứng gà 🥚 10đ · trứng vịt 15đ · trứng cút lốm đốm 20đ (rơi nhanh) · trứng ngỗng 25đ · <b>trứng vàng 100đ</b>.</li>
-    <li>Tránh <b>trứng thối</b> 🤢 (mất mạng) và <b>phân gà</b> 💩 (bẩn giỏ, giỏ nhỏ lại). Hứng liên tiếp để nhân điểm.</li>
+    <li>Tránh <b>trứng hỏng</b> 🤢 (mất mạng) và <b>phân gà</b> 💩 (bẩn giỏ, giỏ nhỏ lại). Hứng liên tiếp để nhân điểm.</li>
     <li>Bong bóng phép: 🧺 giỏ to · 🧲 nam châm · ⏳ chậm lại · ✨ điểm x2 · ❤️ thêm mạng · 🐓 mưa trứng.</li></ul>`);
   const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked);
 }
