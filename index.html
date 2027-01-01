@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="b6808c2c0bfe">
+<meta name="build" content="2e0a71c80382">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#8fd3ff">
 <title>Hứng Trứng – Trang Trại Vui</title>
@@ -462,7 +462,7 @@ const EGG = {
   goose: { name: 'Trứng ngỗng', pts: 25, r: 17.5, c1: '#fdfaf2', c2: '#d9cfbb', w: 6, speed: 0.9 },
   gold:  { name: 'Trứng vàng', pts: 100, r: 14, c1: '#fff7b8', c2: '#c9930f', gold: 1, w: 2.5 },
   rotten:{ name: 'Trứng hỏng', bad: 1, r: 13, c1: '#d3d6a0', c2: '#76843f', w: 0 },
-  poop:  { name: 'Phân gà', bad: 1, r: 10, w: 0 }
+  poop:  { name: 'Vết bẩn', bad: 1, r: 10, w: 0 }
 };
 const POW = {
   big:    { icon: '🧺', name: 'Giỏ to', dur: 10 },
@@ -974,7 +974,7 @@ function showMenu() {
     ${apfRow(HOME)}
     <ul class="how"><li><b>Camera:</b> giơ bàn tay trước camera và di sang trái/phải – chiếc giỏ đi theo tay. <b>Chuột/chạm:</b> di chuột hoặc kéo ngón tay; bàn phím dùng ← →.</li>
     <li>Trứng gà 🥚 10đ · trứng vịt 15đ · trứng cút lốm đốm 20đ (rơi nhanh) · trứng ngỗng 25đ · <b>trứng vàng 100đ</b>.</li>
-    <li>Tránh <b>trứng hỏng</b> 🤢 (mất mạng) và <b>phân gà</b> 💩 (bẩn giỏ, giỏ nhỏ lại). Hứng liên tiếp để nhân điểm.</li>
+    <li>Tránh <b>trứng hỏng</b> 🤢 (mất mạng) và <b>vết bẩn</b> 💩 (bẩn giỏ, giỏ nhỏ lại). Hứng liên tiếp để nhân điểm.</li>
     <li>Bong bóng phép: 🧺 giỏ to · 🧲 nam châm · ⏳ chậm lại · ✨ điểm x2 · ❤️ thêm mạng · 🐓 mưa trứng.</li></ul>`);
   const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked);
 }
